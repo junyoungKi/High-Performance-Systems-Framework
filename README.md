@@ -4,7 +4,7 @@
 
 A Win32 and DirectX 12 demo that draws one small colored triangle per instance. A work-stealing job system can run an AVX2 update of those instances and can record command lists on several threads. A Dear ImGui panel shows CPU timings and the controls below.
 
-**Screenshot:** still needs to be added.
+![Instanced triangles and the ImGui panel](Demo.png)
 
 ## What it draws
 
