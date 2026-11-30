@@ -6,6 +6,14 @@ A Win32 and DirectX 12 demo that draws one small colored triangle per instance. 
 
 ![Instanced triangles and the ImGui panel](Demo.png)
 
+#### Tech stack
+
+- **Language:** C++20 (MSVC, Release x64)
+- **Graphics:** DirectX 12, Win32, HLSL (SM 5.0), instanced draws, persistently mapped triple-buffered upload heap
+- **Concurrency:** custom work-stealing job system (per-worker deques, spinlock with `_mm_pause`), multithreaded command-list recording
+- **SIMD:** AVX2 intrinsics, non-temporal stores (`_mm256_stream_ps`), SoA instance layout
+- **Tools:** Dear ImGui for live CPU timing plots 
+
 ## What it draws
 
 `main.cpp` opens the window at 1280 by 720. Each instance is a triangle. Per-instance X, Y, and color are separate vertex streams. X and color are uploaded once. Every frame, Y is updated with `posY -= speed * dt`, and a value below -1.1 wraps to 1.1. The vertex and pixel shaders are `VSMain` and `PSMain` in `Shaders/VertexShader.hlsl` (shader model 5.0).
